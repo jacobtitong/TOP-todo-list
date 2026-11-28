@@ -1,6 +1,5 @@
 import { default as createDOM } from "./createDOM.js";
 import { default as mainContentElements } from "./main-content.js";
-import { globalScopeTasks } from "./library.js";
 import calendarSVG from "./assets/icons/calendar.svg";
 import hashSVG from "./assets/icons/hash.svg";
 import { default as categoryManager } from "./category-manager.js";
@@ -15,7 +14,6 @@ const displayTasks = () => {
     .filter(
       (category) => category.id === mainContentElements.projectName.dataset.id,
     )[0];
-
   const DOMTaskList = mainContentElements.taskList;
   const tasksList = chosenCategory.tasksList.library;
 

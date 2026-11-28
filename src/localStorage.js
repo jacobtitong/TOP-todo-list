@@ -1,3 +1,4 @@
+import categoryManager from "./category-manager.js";
 import {
   Tasks,
   Categories,
@@ -6,6 +7,8 @@ import {
   changeGlobalScopeCategories,
   changeGlobalScopeTasks,
 } from "./library.js";
+
+import { default as mainContentElements } from "./main-content.js";
 
 function storageAvailable(type) {
   let storage;
@@ -49,13 +52,17 @@ const checkLocalStorage = (() => {
         const categories = new Categories(
           JSON.parse(localStorage.getItem("globalScopeCategories")),
         );
+        categories.library.shift(); // Removes the built-in Inbox Category
         console.log(JSON.parse(localStorage.getItem("globalScopeTasks")));
         const tasks = new Tasks(
           JSON.parse(localStorage.getItem("globalScopeTasks")),
         );
 
+        mainContentElements.projectName.dataset.id = categories.library[0].id; // Gets the new ID of the inbox and instantly puts it in the main content project name.
+
         changeGlobalScopeCategories(categories);
         changeGlobalScopeTasks(tasks);
+        console.log(categoryManager.showAllCategories());
       }
     })();
   }

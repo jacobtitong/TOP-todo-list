@@ -1,5 +1,6 @@
 import { Tasks } from "./library.js";
 import Task from "./task.js";
+import { default as taskManager } from "./task-manager.js";
 
 class Category {
   #name;
@@ -24,8 +25,6 @@ class Category {
     this.#count = count;
     this.#selection = selection;
 
-    console.log(this.#tasksList);
-
     if ("inventory" in this.#tasksList) {
       // If tasks list already contains data, populate it with the data.
       this.populateTasksList();
@@ -44,10 +43,15 @@ class Category {
   }
 
   populateTasksList() {
-    this.#tasksList.inventory = this.#tasksList.inventory.map(
-      (obj) => new Task(obj),
+    const tasksList = new Tasks();
+    this.#tasksList.inventory.forEach((obj) =>
+      taskManager.insertTask({
+        library: tasksList,
+        task: taskManager.createTask(obj),
+      }),
     );
-    this.#tasksList = new Tasks(this.#tasksList.inventory);
+
+    this.#tasksList = tasksList;
   }
 
   get name() {

@@ -30,7 +30,9 @@ class Library {
     if ("name" in this.#inventory[0]) {
       // Since "name" exists in only categories, the inventory is assumed to be an array of category instances.
 
-      this.#inventory = this.#inventory.map((obj) => new Category(obj));
+      this.#inventory.forEach((obj) =>
+        this.#inventory.push(categoryManager.createCategory(obj)),
+      );
     }
     // Nothing will be done for tasks, because they will be populated in each Category instance which would also populate globalScopeTasks.
   }
