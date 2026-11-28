@@ -10,6 +10,7 @@ const increaseTaskCount = (chosenCategory) => {
   const chosenProject = [...DOMAllProjects].filter(
     (project) => project.dataset.id === chosenCategory.id,
   )[0];
+  console.log(DOMAllProjects, chosenCategory, chosenProject);
   const DOMCount = chosenProject.querySelector(".count");
   chosenCategory.increaseCount();
   DOMCount.textContent = `${chosenCategory.count}`;

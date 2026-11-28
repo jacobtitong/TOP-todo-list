@@ -59,6 +59,8 @@ const checkLocalStorage = (() => {
         );
 
         mainContentElements.projectName.dataset.id = categories.library[0].id; // Gets the new ID of the inbox and instantly puts it in the main content project name.
+        document.querySelector(".project-tab").dataset.id =
+          categories.library[0].id;
 
         changeGlobalScopeCategories(categories);
         changeGlobalScopeTasks(tasks);

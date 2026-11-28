@@ -111,7 +111,13 @@ const renderSideBar = () => {
 
   listenForInboxCategory(sideBarContainer, inboxCategory);
 
-  return { sideBarContainer, topContainer, projects, DOMSideBarSVG };
+  return {
+    sideBarContainer,
+    topContainer,
+    projects,
+    inboxCount: count,
+    DOMSideBarSVG,
+  };
 };
 
 const listenForInboxCategory = (sideBarContainer, inboxCategory) => {
