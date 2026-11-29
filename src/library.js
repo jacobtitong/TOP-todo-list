@@ -1,5 +1,6 @@
 import { default as Category } from "./category.js";
 import { default as categoryManager } from "./category-manager.js";
+import taskManager from "./task-manager.js";
 
 class Library {
   #inventory;
@@ -7,6 +8,7 @@ class Library {
   constructor({ inventory = [] } = {}) {
     this.#inventory = inventory;
     console.log(this.#inventory);
+
     if (this.#inventory.length) {
       // If inventory already contains data.
       this.populateInventory();
@@ -28,6 +30,7 @@ class Library {
   }
 
   populateInventory() {
+    // This will only work for globalScope Categories and Tasks.
     if ("name" in this.#inventory[0]) {
       // Since "name" exists in only categories, the inventory is assumed to be an array of category instances.
       const newInventory = [];
@@ -38,7 +41,15 @@ class Library {
 
       this.#inventory = newInventory;
     }
-    // Nothing will be done for tasks, because they will be populated in each Category instance which would also populate globalScopeTasks.
+    if ("title" in this.#inventory[0]) {
+      const newInventory = [];
+
+      this.#inventory.forEach((obj) =>
+        newInventory.push(taskManager.createTask(obj)),
+      );
+
+      this.#inventory = newInventory;
+    }
   }
 }
 

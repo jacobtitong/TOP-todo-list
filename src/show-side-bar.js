@@ -9,15 +9,21 @@ const topContainer1 = topElements.topContainer;
 
 topContainer1.insertBefore(sideBarSVG1, topContainer1.firstChild);
 
-/* Temporary fake click event */
 const clickEvent = new Event("click");
+
+let sideBarSVG2;
+
+function refreshSideBar() {
+  sideBarSVG2.dispatchEvent(clickEvent);
+  sideBarSVG1.dispatchEvent(clickEvent);
+}
 
 sideBarSVG1.addEventListener("click", (e) => {
   sideBarSVG1.setAttribute("style", "display: none;");
 
   const sideBarElements = renderSideBar();
   const sideBarContainer = sideBarElements.sideBarContainer;
-  const sideBarSVG2 = sideBarElements.DOMSideBarSVG;
+  sideBarSVG2 = sideBarElements.DOMSideBarSVG;
   const topContainer2 = sideBarElements.topContainer;
 
   topContainer2.appendChild(sideBarSVG2);
@@ -31,5 +37,5 @@ sideBarSVG1.addEventListener("click", (e) => {
   allowAddProjects(sideBarElements.projects);
 });
 
-/* Temporary fake click event */
 sideBarSVG1.dispatchEvent(clickEvent);
+export { refreshSideBar };
