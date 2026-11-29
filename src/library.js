@@ -61,7 +61,7 @@ const canAddItems = {
 
 const canRemoveItems = {
   removeItem(obj) {
-    this.library = this.library.filter((item) => item !== obj);
+    this.library = this.library.filter((item) => item.id !== obj.id);
   },
 };
 

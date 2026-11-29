@@ -71,6 +71,8 @@ const checkLocalStorage = (() => {
 
         changeGlobalScopeCategories(categories);
         changeGlobalScopeTasks(tasks);
+
+        populateStorage();
       }
     })();
   }

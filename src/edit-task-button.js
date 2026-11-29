@@ -15,32 +15,41 @@ const changeTaskCountDOM = () => {
   });
 };
 
-const storeTaskData = (formData, selectedTask) => {;
-  const oldTask = {};
+const storeTaskData = (formData, selectedTask) => {
+  let oldTask = {};
   for (const key in formData) {
     oldTask[key] = selectedTask[key];
   }
 
   const previousCategoryID = oldTask.category;
 
-  const newTask = taskManager.editTask(formData, selectedTask);
+  let newTask;
 
+  console.log(formData.category, oldTask.category);
   if (formData.category !== oldTask.category) {
     const allCategories = categoryManager.showAllCategories();
     const previousCategory = allCategories.find(
       (category) => category.id === previousCategoryID,
     );
+    console.log(previousCategory.tasksList.library.includes(selectedTask));
+    taskManager.deleteTask({
+      library: previousCategory.tasksList,
+      task: selectedTask,
+    });
+    previousCategory.decreaseCount();
+    newTask = taskManager.editTask(formData, taskManager.createTask(oldTask));
     const newCategory = allCategories.find(
       (category) => category.id === newTask.category,
     );
-    taskManager.deleteTask({
-      library: previousCategory.tasksList,
-      task: newTask,
-    });
-    previousCategory.decreaseCount();
+
     taskManager.insertTask({ library: newCategory.tasksList, task: newTask });
+    console.log(previousCategory, newCategory.tasksList);
     newCategory.increaseCount();
+  } else {
+    newTask = taskManager.editTask(formData, selectedTask);
   }
+
+  console.log(newTask);
 
   changeTaskCountDOM();
   populateStorage();

@@ -62,10 +62,6 @@ class Category {
     return this.#color;
   }
 
-  set name(newName) {
-    this.#name = newName;
-  }
-
   get id() {
     return this.#id;
   }
@@ -80,6 +76,30 @@ class Category {
 
   get selection() {
     return this.#selection;
+  }
+
+  set name(newName) {
+    this.#name = newName;
+  }
+
+  set color(newColor) {
+    this.#color = newColor;
+  }
+
+  set id(newId) {
+    this.#id = newId;
+  }
+
+  set tasksList(newTasksList) {
+    this.#tasksList = newTasksList;
+  }
+
+  set count(newCount) {
+    this.#count = newCount;
+  }
+
+  set selection(newSelection) {
+    this.#selection = newSelection;
   }
 
   increaseCount() {

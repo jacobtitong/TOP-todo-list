@@ -87,12 +87,24 @@ class Task {
     this.#dueDate = newDueDate;
   }
 
+  set day(newDay) {
+    this.#day = newDay;
+  }
+
   set priority(newPriority) {
     this.#priority = newPriority;
   }
 
   set category(newProject) {
     this.#category = newProject;
+  }
+
+  set complete(newComplete) {
+    this.#complete = newComplete;
+  }
+
+  set id(newId) {
+    this.#id = newId;
   }
 
   toggle() {
