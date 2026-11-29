@@ -65,12 +65,19 @@ const checkLocalStorage = (() => {
           JSON.parse(localStorage.getItem("globalScopeTasks")),
         );
 
+        console.log(categories, tasks);
+
         mainContentElements.projectName.dataset.id = categories.library[0].id; // Gets the new ID of the inbox and instantly puts it in the main content project name.
         document.querySelector(".project-tab").dataset.id =
           categories.library[0].id;
 
         changeGlobalScopeCategories(categories);
         changeGlobalScopeTasks(tasks);
+        globalScopeCategories.library.forEach((category) => {
+          category.tasksList.library.forEach((item) =>
+            globalScopeTasks.library.push(item),
+          );
+        });
 
         populateStorage();
       }

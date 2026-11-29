@@ -7,7 +7,6 @@ class Library {
 
   constructor({ inventory = [] } = {}) {
     this.#inventory = inventory;
-    console.log(this.#inventory);
 
     if (this.#inventory.length) {
       // If inventory already contains data.
@@ -40,13 +39,12 @@ class Library {
       );
 
       this.#inventory = newInventory;
-    }
-    if ("title" in this.#inventory[0]) {
+    } else {
       const newInventory = [];
 
-      this.#inventory.forEach((obj) =>
-        newInventory.push(taskManager.createTask(obj)),
-      );
+      globalScopeCategories.library.forEach((category) => {
+        category.tasksList.library.forEach((item) => newInventory.push(item));
+      });
 
       this.#inventory = newInventory;
     }
