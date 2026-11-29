@@ -6,6 +6,7 @@ import { default as categoryManager } from "./category-manager.js";
 import { format, parseISO } from "date-fns";
 import { default as filter } from "./filterTasks.js";
 import { allowEditTask } from "./edit-task-dialog.js";
+import { populateStorage } from "./localStorage.js";
 
 // CREATING ELEMENTS
 const displayTasks = () => {
@@ -121,6 +122,7 @@ const displayTasks = () => {
       if (DOMChosenCategory)
         DOMChosenCategory.querySelector(".count").textContent =
           chosenCategory.count;
+      populateStorage();
     };
 
     // Listen for checkbox

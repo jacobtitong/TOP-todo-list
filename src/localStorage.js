@@ -55,18 +55,15 @@ const checkLocalStorage = (() => {
         populateStorage();
       } else {
         // If local storage has items, replace variables with stored data.
-        console.log(JSON.parse(localStorage.getItem("globalScopeCategories")));
+
         const categories = new Categories(
           JSON.parse(localStorage.getItem("globalScopeCategories")),
         );
-        // categories.library.shift(); // Removes the built-in Inbox Category
-        console.log(categories);
-        console.log(JSON.parse(localStorage.getItem("globalScopeTasks")));
+        categories.library.forEach((category) => category.unselect());
+
         const tasks = new Tasks(
           JSON.parse(localStorage.getItem("globalScopeTasks")),
         );
-
-        console.log(categories, tasks);
 
         mainContentElements.projectName.dataset.id = categories.library[0].id; // Gets the new ID of the inbox and instantly puts it in the main content project name.
         document.querySelector(".project-tab").dataset.id =
