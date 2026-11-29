@@ -3,6 +3,7 @@ import { default as categoryManager } from "./category-manager.js";
 import { default as taskManager } from "./task-manager.js";
 import { default as mainContentElements } from "./main-content.js";
 import { default as displayTasks } from "./display-tasks.js";
+import { populateStorage } from "./localStorage.js";
 
 const changeTaskCountDOM = () => {
   const allCategories = categoryManager.showAllCategories();
@@ -14,8 +15,7 @@ const changeTaskCountDOM = () => {
   });
 };
 
-const storeTaskData = (formData, selectedTask) => {
-  console.log(selectedTask);
+const storeTaskData = (formData, selectedTask) => {;
   const oldTask = {};
   for (const key in formData) {
     oldTask[key] = selectedTask[key];
@@ -43,6 +43,7 @@ const storeTaskData = (formData, selectedTask) => {
   }
 
   changeTaskCountDOM();
+  populateStorage();
 };
 
 export default function allowEditTaskButton(selectedTask) {
@@ -52,7 +53,6 @@ export default function allowEditTaskButton(selectedTask) {
     e.preventDefault();
 
     const formData = Object.fromEntries(new FormData(form));
-    console.log(formData.dueDate);
     storeTaskData(formData, selectedTask);
 
     // Re-rendering main-content task list

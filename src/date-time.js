@@ -26,7 +26,6 @@ const dateTimeManager = (() => {
     const value = dateTimePicker.querySelector(".value");
     value.classList.remove("defined");
     if (chosenDate) {
-      console.log("defined");
       value.classList.add("defined");
       value.textContent = format(chosenDate, "MMM d, yyyy | K:mm a");
       return;

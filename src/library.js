@@ -6,6 +6,7 @@ class Library {
 
   constructor({ inventory = [] } = {}) {
     this.#inventory = inventory;
+    console.log(this.#inventory);
     if (this.#inventory.length) {
       // If inventory already contains data.
       this.populateInventory();
@@ -29,10 +30,13 @@ class Library {
   populateInventory() {
     if ("name" in this.#inventory[0]) {
       // Since "name" exists in only categories, the inventory is assumed to be an array of category instances.
+      const newInventory = [];
 
       this.#inventory.forEach((obj) =>
-        this.#inventory.push(categoryManager.createCategory(obj)),
+        newInventory.push(categoryManager.createCategory(obj)),
       );
+
+      this.#inventory = newInventory;
     }
     // Nothing will be done for tasks, because they will be populated in each Category instance which would also populate globalScopeTasks.
   }

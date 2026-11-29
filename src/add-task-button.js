@@ -3,6 +3,7 @@ import { default as categoryManager } from "./category-manager.js";
 import { default as taskManager } from "./task-manager.js";
 import { default as mainContentElements } from "./main-content.js";
 import { default as displayTasks } from "./display-tasks.js";
+import { populateStorage } from "./localStorage.js";
 
 const increaseTaskCount = (chosenCategory) => {
   const DOMAllProjects = document.querySelectorAll(".project-tab");
@@ -10,7 +11,6 @@ const increaseTaskCount = (chosenCategory) => {
   const chosenProject = [...DOMAllProjects].filter(
     (project) => project.dataset.id === chosenCategory.id,
   )[0];
-  console.log(DOMAllProjects, chosenCategory, chosenProject);
   const DOMCount = chosenProject.querySelector(".count");
   chosenCategory.increaseCount();
   DOMCount.textContent = `${chosenCategory.count}`;
@@ -29,6 +29,8 @@ const storeTaskData = (formData) => {
   taskManager.insertTask({ library: chosenCategory.tasksList, task });
 
   increaseTaskCount(chosenCategory);
+
+  populateStorage();
 };
 
 export default function allowAddTaskButton() {

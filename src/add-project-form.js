@@ -4,6 +4,7 @@ import checkSVG from "./assets/icons/check.svg";
 import { globalScopeCategories } from "./library.js";
 import { default as categoryManager } from "./category-manager.js";
 import { default as displayCategories } from "./display-projects.js";
+import { populateStorage } from "./localStorage.js";
 
 const createForm = (actionButtonAdd, DOMProjects) => {
   if (actionButtonAdd.classList.contains("clicked")) return;
@@ -68,6 +69,7 @@ const allowAddProject = (DOMProjects) => {
 
 const storeFormData = (formData) => {
   categoryManager.insertCategory(categoryManager.createCategory(formData));
+  populateStorage();
 };
 
 const gatherFormData = (e, form) => {

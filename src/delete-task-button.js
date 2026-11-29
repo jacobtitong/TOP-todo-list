@@ -3,6 +3,7 @@ import { default as taskManager } from "./task-manager.js";
 import { default as categoryManager } from "./category-manager.js";
 import { default as mainContentElements } from "./main-content.js";
 import { default as displayTasks } from "./display-tasks.js";
+import { populateStorage } from "./localStorage.js";
 
 export default function allowDeleteTaskButton(selectedTask) {
   const form = document.querySelector(".edit-task-container");
@@ -41,6 +42,8 @@ export default function allowDeleteTaskButton(selectedTask) {
     displayTasks();
 
     closeDialog();
+
+    populateStorage();
   }
 
   deleteButton.removeEventListener("click", (e) => deleteTask(selectedTask));
